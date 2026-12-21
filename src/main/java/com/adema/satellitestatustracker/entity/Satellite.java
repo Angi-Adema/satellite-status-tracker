@@ -12,7 +12,7 @@ import jakarta.persistence.Id;
 @Entity
 public class Satellite {
     
-    // Private attributes for the satellite entity
+    // Private instance variables for the satellite entity
     // Add Id annotation for the primary key
     @Id
     private String satelliteId;
