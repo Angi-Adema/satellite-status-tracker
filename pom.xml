@@ -11,8 +11,8 @@
 	<groupId>com.adema</groupId>
 	<artifactId>satellite-status-tracker</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
+	<name>Satellite Status Tracker</name>
+	<description>RESTful API for managing satellite data and historical status records.</description>
 	<url/>
 	<licenses>
 		<license/>
