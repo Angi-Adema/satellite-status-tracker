@@ -5,20 +5,27 @@ import java.time.Instant;
 import com.adema.satellitestatustracker.enums.SatelliteStatus;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 
-// Use Spring Boot entity annotations to map this class to a database table
+// Use JPA annotations to map this class to a database table
 @Entity
 public class StatusRecord {
     
     // Private instance variables for the status record entity
-    // Add Id annotation for the primary key
+    // Add Id annotation for the primary key and automatically generate Id values
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long recordId;
-    private Satellite satellite;
 
     @ManyToOne
+    private Satellite satellite;
+
+    @Enumerated(EnumType.STRING)
     private SatelliteStatus status;
     private Instant timestamp;
 
@@ -29,9 +36,10 @@ public class StatusRecord {
     public StatusRecord(Satellite satellite, SatelliteStatus status) {
         this.satellite = satellite;
         this.status = status;
+        this.timestamp = Instant.now();
     }
     
-    // Create getter and setter methods for the status record attributes
+    // Create getter methods for the status record attributes
     public Long getRecordId() {
         return recordId;
     }
