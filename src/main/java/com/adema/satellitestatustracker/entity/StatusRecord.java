@@ -4,12 +4,14 @@ import java.time.Instant;
 
 import com.adema.satellitestatustracker.enums.SatelliteStatus;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 
 // Use JPA annotations to map this class to a database table
@@ -22,11 +24,15 @@ public class StatusRecord {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long recordId;
 
-    @ManyToOne
+    @ManyToOne(optional = false)   // Many status records can be associated with one satellite and requires an associated satellite
+    @JoinColumn(name = "satellite_id", nullable = false)   // Configure the foreign key column and prevent a null value
     private Satellite satellite;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)  // Prevent a null value for the status column
     private SatelliteStatus status;
+    
+    @Column(nullable = false)  // Prevent a null value for the timestamp column
     private Instant timestamp;
 
     // Create both the no args constructor as well as a parameterized constructor
