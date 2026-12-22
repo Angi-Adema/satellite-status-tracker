@@ -6,9 +6,11 @@ import java.util.List;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
 
 // Create a class to represent a satellite entity with attributes such as id, name, and status
-// Use Spring Boot entity annotations to map this class to a database table
+// Use JPA annotations to map this class to a database table
 @Entity
 public class Satellite {
     
@@ -22,6 +24,8 @@ public class Satellite {
     private String satelliteName;
 
     // Declare and initialize a private collection using interface, generic type, and concrete implementation
+    @OneToMany(mappedBy = "satellite")   // One satellite can have many status records
+    @OrderBy("timestamp ASC, recordId ASC")   // Order the status records by timestamp and recordId in ascending order
     private List<StatusRecord> statusHistory = new ArrayList<>();
 
     // Create both a no args constructor as well as a parameterized constructor
