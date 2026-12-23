@@ -5,7 +5,7 @@ import com.adema.satellitestatustracker.enums.SatelliteStatus;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-// Use Java Record to prevent the need to write boilerplate code for getters, constructors, equals, hashCode, and toString methods. A Record is used to transfer data between layers in a concise and immutable way.
+// Use Java Record to prevent the need to write boilerplate code for accessor methods, constructors, equals, hashCode, and toString methods. A Record is used to transfer data between layers in a concise and immutable way.
 public record SatelliteRegistrationRequest(
 
     // Reject null, empty, and whitespace-only satellite IDs
